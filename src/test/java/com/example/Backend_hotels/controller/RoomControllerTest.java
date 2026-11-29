@@ -1,6 +1,7 @@
 package com.example.Backend_hotels.controller;
 
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.argThat;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
@@ -18,6 +19,9 @@ import com.example.Backend_hotels.exception.GlobalExceptionHandler;
 import com.example.Backend_hotels.exception.ResourceNotFoundException;
 import com.example.Backend_hotels.service.ImageService;
 import com.example.Backend_hotels.service.RoomService;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -101,6 +105,28 @@ class RoomControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].id").value(10))
                 .andExpect(jsonPath("$[0].hotelId").value(1));
+    }
+
+    @Test
+    void comPaginaDevolveUmaPaginaDoSpringData() throws Exception {
+        when(servico.findByHotelId(eq(1L), any(Pageable.class)))
+                .thenReturn(new PageImpl<>(List.of(respostaDoQuarto(10L)), PageRequest.of(0, 20), 1));
+
+        mvc.perform(get("/api/v1/rooms/hotel/1").param("page", "0").param("size", "20"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content[0].id").value(10))
+                .andExpect(jsonPath("$.totalElements").value(1));
+    }
+
+    @Test
+    void tamanhoDePaginaEhLimitadoACem() throws Exception {
+        when(servico.findByHotelId(eq(1L), any(Pageable.class)))
+                .thenReturn(new PageImpl<>(List.of(), PageRequest.of(0, 100), 0));
+
+        mvc.perform(get("/api/v1/rooms/hotel/1").param("page", "0").param("size", "500"))
+                .andExpect(status().isOk());
+
+        verify(servico).findByHotelId(eq(1L), argThat(p -> p.getPageSize() == 100));
     }
 
     @Test

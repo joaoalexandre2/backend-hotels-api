@@ -109,6 +109,9 @@ import com.example.Backend_hotels.service.ImageService;
 
 import jakarta.validation.Valid;
 
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -193,12 +196,20 @@ public class RoomController {
     // ============================
     // LISTAR QUARTOS POR HOTEL
     // ============================
+    // Sem o parâmetro page, devolve a lista completa (formato usado pelo painel).
+    // Com page, devolve uma página do Spring Data: ?page=0&size=20 (size no máximo 100).
     @GetMapping("/hotel/{hotelId}")
-    public ResponseEntity<List<RoomResponseDTO>> getRoomsByHotel(
-            @PathVariable Long hotelId) {
+    public ResponseEntity<?> getRoomsByHotel(
+            @PathVariable Long hotelId,
+            @RequestParam(required = false) Integer page,
+            @RequestParam(required = false, defaultValue = "20") int size) {
 
-        List<RoomResponseDTO> rooms = roomService.findByHotelId(hotelId);
+        if (page == null) {
+            return ResponseEntity.ok(roomService.findByHotelId(hotelId));
+        }
 
-        return ResponseEntity.ok(rooms);
+        int tamanho = Math.min(Math.max(size, 1), 100);
+        Pageable pageable = PageRequest.of(Math.max(page, 0), tamanho, Sort.by("id"));
+        return ResponseEntity.ok(roomService.findByHotelId(hotelId, pageable));
     }
 }

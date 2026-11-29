@@ -73,7 +73,7 @@ Os testes cobrem:
 - **Sem papéis:** qualquer usuário logado pode criar, editar e excluir hotéis e quartos. O único usuário é criado pelo `AdminInitializer` a partir de `ADMIN_USERNAME` e `ADMIN_PASSWORD`; não há tela ou API para gerenciar usuários.
 - **Leitura pública:** `GET /api/v1/**` não exige login, o que inclui todos os hotéis e quartos.
 - **Sem migrations:** o esquema é gerado pelo Hibernate com `ddl-auto=update`. Não há Flyway nem Liquibase, então mudanças de esquema não são versionadas.
-- **Lista de quartos sem paginação:** `GET /api/v1/rooms/hotel/{hotelId}` devolve todos os quartos do hotel de uma vez.
+- **Lista de quartos:** `GET /api/v1/rooms/hotel/{hotelId}` sem `page` devolve todos os quartos do hotel, no formato que o painel usa. Com `?page=0&size=20`, devolve uma página (`size` no máximo 100).
 - **Upload depende do Cloudinary:** sem `CLOUDINARY_*` configurado, o envio de imagens falha.
 - **Testes de integração dependem do H2:** os testes de autenticação rodam em H2 em memória, não em PostgreSQL.
 
@@ -83,7 +83,6 @@ Planejadas, ainda não implementadas:
 
 - Gerenciamento de usuários e papéis (por exemplo, administrador e leitor).
 - Migrations versionadas para o esquema do banco.
-- Paginação na lista de quartos por hotel.
 - Reservas de quartos, com verificação de disponibilidade por datas. Hoje o projeto não tem nenhuma entidade ou endpoint de reserva.
 # 📘 Documentação da API
 

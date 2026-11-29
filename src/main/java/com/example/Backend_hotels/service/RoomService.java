@@ -158,6 +158,8 @@ import com.example.Backend_hotels.dto.room.RoomRequestDTO;
 import com.example.Backend_hotels.dto.room.RoomResponseDTO;
 import com.example.Backend_hotels.repository.HotelRepository;
 import com.example.Backend_hotels.repository.RoomRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -234,6 +236,11 @@ public class RoomService {
                 .stream()
                 .map(this::convertToResponseDTO)
                 .collect(Collectors.toList());
+    }
+
+    public Page<RoomResponseDTO> findByHotelId(Long hotelId, Pageable pageable) {
+        return roomRepository.findByHotelId(hotelId, pageable)
+                .map(this::convertToResponseDTO);
     }
 
     // ============================
