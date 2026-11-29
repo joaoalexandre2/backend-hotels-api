@@ -85,3 +85,11 @@ Planejadas, ainda não implementadas:
 - Migrations versionadas para o esquema do banco.
 - Paginação na lista de quartos por hotel.
 - Reservas de quartos, com verificação de disponibilidade por datas. Hoje o projeto não tem nenhuma entidade ou endpoint de reserva.
+# 📘 Documentação da API
+
+Com a aplicação rodando, a documentação OpenAPI fica pública, sem login:
+
+- Interface: `http://localhost:8080/swagger-ui.html`
+- Especificação em JSON: `http://localhost:8080/v3/api-docs`
+
+A documentação é gerada pelo springdoc a partir dos controllers, então lista as rotas de `/api/v1/hotels` e `/api/v1/rooms`. Ela descreve as rotas, mas não traz exemplos de corpo de requisição nem respostas de erro específicas.
