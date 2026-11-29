@@ -63,3 +63,12 @@ Nenhum segredo fica no código. Defina no ambiente (ou no painel do Render):
 ```
 
 Os testes de integração usam H2 em memória e cobrem login, logout, rotas públicas e rotas protegidas.
+
+# 📘 Documentação da API
+
+Com a aplicação rodando, a documentação OpenAPI fica pública, sem login:
+
+- Interface: `http://localhost:8080/swagger-ui.html`
+- Especificação em JSON: `http://localhost:8080/v3/api-docs`
+
+A documentação é gerada pelo springdoc a partir dos controllers, então lista as rotas de `/api/v1/hotels` e `/api/v1/rooms`. Ela descreve as rotas, mas não traz exemplos de corpo de requisição nem respostas de erro específicas.
