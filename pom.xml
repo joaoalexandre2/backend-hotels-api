@@ -22,6 +22,10 @@
         <java.version>17</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <!-- Versões acima das gerenciadas pelo Spring Boot 3.2.5, para corrigir advisories conhecidas. -->
+        <postgresql.version>42.7.11</postgresql.version>
+        <jackson-bom.version>2.18.11</jackson-bom.version>
+        <tomcat.version>10.1.59</tomcat.version>
     </properties>
 
     <dependencies>
