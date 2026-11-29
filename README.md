@@ -2,7 +2,7 @@
 
 API REST desenvolvida com **Spring Boot** para gerenciamento de hotéis, quartos e imagens.
 
-Este projeto simula um backend de plataforma de reservas de hotéis, inspirado em sistemas como Booking ou Airbnb.
+O projeto cobre o cadastro e a consulta de hotéis e quartos. Não há fluxo de reservas implementado.
 
 ---
 
