@@ -28,7 +28,7 @@ public class HotelService {
     public void addImage(Long hotelId, String url) {
 
         Hotel hotel = hotelRepository.findById(hotelId)
-                .orElseThrow(() -> new RuntimeException("Hotel não encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("Hotel não encontrado"));
 
         // 🔥 AGORA É STRING (NÃO HotelImage)
         if (hotel.getImages() == null) {

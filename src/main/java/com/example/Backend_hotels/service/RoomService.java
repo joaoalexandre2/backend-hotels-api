@@ -149,6 +149,8 @@
 
 package com.example.Backend_hotels.service;
 
+import com.example.Backend_hotels.exception.ResourceNotFoundException;
+
 import com.example.Backend_hotels.domain.Hotel;
 import com.example.Backend_hotels.domain.Room;
 import com.example.Backend_hotels.domain.RoomImage;
@@ -179,7 +181,7 @@ public class RoomService {
     public RoomResponseDTO createRoom(RoomRequestDTO dto) {
 
         Hotel hotel = hotelRepository.findById(dto.getHotelId())
-                .orElseThrow(() -> new RuntimeException("Hotel não encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("Hotel não encontrado"));
 
         Room room = new Room();
         room.setRoomNumber(dto.getRoomNumber());
@@ -201,7 +203,7 @@ public class RoomService {
     public void addImage(Long roomId, String url) {
 
         Room room = roomRepository.findById(roomId)
-                .orElseThrow(() -> new RuntimeException("Room não encontrada"));
+                .orElseThrow(() -> new ResourceNotFoundException("Room não encontrada"));
 
         // ✔ CORRETO: usa construtor com (url, room)
         RoomImage image = new RoomImage(url, room);
@@ -218,7 +220,7 @@ public class RoomService {
     public RoomResponseDTO findById(Long id) {
 
         Room room = roomRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Room não encontrada"));
+                .orElseThrow(() -> new ResourceNotFoundException("Room não encontrada"));
 
         return convertToResponseDTO(room);
     }
@@ -265,10 +267,10 @@ public class RoomService {
     public RoomResponseDTO update(Long id, RoomRequestDTO dto) {
 
         Room room = roomRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Room não encontrada"));
+                .orElseThrow(() -> new ResourceNotFoundException("Room não encontrada"));
 
         Hotel hotel = hotelRepository.findById(dto.getHotelId())
-                .orElseThrow(() -> new RuntimeException("Hotel não encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("Hotel não encontrado"));
 
         room.setRoomNumber(dto.getRoomNumber());
         room.setType(dto.getType());
@@ -289,7 +291,7 @@ public class RoomService {
     public void delete(Long id) {
 
         if (!roomRepository.existsById(id)) {
-            throw new RuntimeException("Room não encontrada");
+            throw new ResourceNotFoundException("Room não encontrada");
         }
 
         roomRepository.deleteById(id);
