@@ -127,7 +127,11 @@ public class HotelService {
         hotel.setDescription(dto.getDescription());
         hotel.setDescriptionHome(dto.getDescriptionHome());
         hotel.setImage(dto.getImage());
-        hotel.setAmenities(dto.getAmenities());
+        // Cópia própria: a entidade não pode ficar presa à lista do DTO. Se ela for imutável
+        // (como um List.of), o Hibernate falha ao repopular a coleção ao salvar.
+        hotel.setAmenities(dto.getAmenities() == null
+                ? new ArrayList<>()
+                : new ArrayList<>(dto.getAmenities()));
 
         // 🔥 garante lista não nula
         if (hotel.getImages() == null) {
