@@ -62,4 +62,26 @@ Nenhum segredo fica no código. Defina no ambiente (ou no painel do Render):
 ./mvnw test
 ```
 
-Os testes de integração usam H2 em memória e cobrem login, logout, rotas públicas e rotas protegidas.
+Os testes cobrem:
+
+- integração de autenticação (login, logout, rotas públicas e protegidas) com H2 em memória;
+- serviços (`HotelService` e `RoomService`), com Mockito, incluindo o retorno 404 para recursos inexistentes;
+- controllers (`HotelController` e `RoomController`), com MockMvc isolado do contexto de segurança, cobrindo validação e status HTTP; o `RoomController` também cobre o upload de imagem.
+
+# ⚠️ Limitações conhecidas
+
+- **Sem papéis:** qualquer usuário logado pode criar, editar e excluir hotéis e quartos. O único usuário é criado pelo `AdminInitializer` a partir de `ADMIN_USERNAME` e `ADMIN_PASSWORD`; não há tela ou API para gerenciar usuários.
+- **Leitura pública:** `GET /api/v1/**` não exige login, o que inclui todos os hotéis e quartos.
+- **Sem migrations:** o esquema é gerado pelo Hibernate com `ddl-auto=update`. Não há Flyway nem Liquibase, então mudanças de esquema não são versionadas.
+- **Lista de quartos sem paginação:** `GET /api/v1/rooms/hotel/{hotelId}` devolve todos os quartos do hotel de uma vez.
+- **Upload depende do Cloudinary:** sem `CLOUDINARY_*` configurado, o envio de imagens falha.
+- **Testes de integração dependem do H2:** os testes de autenticação rodam em H2 em memória, não em PostgreSQL.
+
+# 🗺️ Funcionalidades futuras
+
+Planejadas, ainda não implementadas:
+
+- Gerenciamento de usuários e papéis (por exemplo, administrador e leitor).
+- Migrations versionadas para o esquema do banco.
+- Paginação na lista de quartos por hotel.
+- Reservas de quartos, com verificação de disponibilidade por datas. Hoje o projeto não tem nenhuma entidade ou endpoint de reserva.
